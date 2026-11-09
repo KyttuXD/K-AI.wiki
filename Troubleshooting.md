@@ -32,18 +32,15 @@
 | Discord bot doesn't answer | Check Message Content Intent, the channel ID, the prefix, and that at least one character is **Available on Discord**. |
 | Window opens too large or off-screen | It is shrunk to fit the screen on start. Ctrl 0 resets the interface scale. |
 
-## Keychain errors (Discord)
+## Saved Discord token
 
-With **Remember in system keychain** on, a Discord bot's token and webhooks are saved in the OS keychain (Windows Credential Manager, macOS Keychain, or the Secret Service on Linux) when you press Connect.
+With **Remember on this computer** on, a bot's token and webhooks are saved in `.env` in the app data folder.
 
-| Message | Meaning |
+| Message or symptom | What it means |
 |---|---|
-| "Could not open the system keychain" / "Could not save to the system keychain" | The keychain is not available. On Linux, a Secret Service provider (such as GNOME Keyring or KWallet) must be installed and unlocked. |
-| "Connected, but the keychain failed: ..." | The bot is connected, but the token was not saved; you will have to type it again next time. |
-| "Could not remove it from the system keychain" | Turning **Remember** off or deleting the bot could not delete the saved entry. You can remove it yourself: its service name is `kyttu-ai`. |
-| Bot fails to connect with a blank token field | The saved token could not be read (keychain locked or unavailable). Type the token again. |
-
-To rename a bot, turn **Remember** off first; the saved entry is tied to the bot's name.
+| "Connected, but saving on this computer failed" | The bot connected, but the file could not be written (folder not writable, disk full). You will have to type the token again next time. |
+| Bot fails to connect with a blank token field | No saved token was found. Type it once and click **Connect** with Remember on. |
+| Token disappears after renaming a bot | Saved values are stored under the bot's name, so renaming is blocked while Remember is on. Turn it off, rename, then turn it back on and Connect. |
 
 ## MCP servers
 

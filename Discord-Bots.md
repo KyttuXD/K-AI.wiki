@@ -16,8 +16,8 @@ The app can run one or more Discord bots that answer with your local model and y
 | Field | Meaning |
 |---|---|
 | Bot name | Your label for the bot; also names its memory folder |
-| Bot token | The bot token. Kept in memory only, unless **Remember in system keychain** is on |
-| **Remember in system keychain** | Saves the token and webhooks in your system keychain (see below) |
+| Bot token | The bot token. Kept in memory only, unless **Remember on this computer** is on |
+| **Remember on this computer** | Saves the token and webhooks in a private file in the app data folder (see below) |
 | **Channel IDs** | Channels it answers in (required; separate with commas or new lines) |
 | **Server IDs (optional)** | Empty = any server those channels are in |
 | **Prefix** | Messages must start with this, e.g. `!ai` |
@@ -30,16 +30,16 @@ The app can run one or more Discord bots that answer with your local model and y
 
 Click **Connect**. Several bots can run at the same time, each with its own token, channels and memory. Settings are read when a bot connects; reconnect after changing characters or models. While a bot runs, **Disconnect** stops it and **Stop replies** stops the replies in progress.
 
-## Remember in system keychain
+## Remember on this computer
 
-By default the token and webhooks live only in memory and must be typed again after a restart. With **Remember in system keychain** on:
+By default the token and webhooks live only in memory and must be typed again after a restart. With **Remember on this computer** on:
 
-- **Connect** saves them in the system keychain: Windows Credential Manager, macOS Keychain, or the Secret Service on Linux (for example GNOME Keyring or KWallet). They are never written to the settings file.
-- Next time, leave the token (or webhooks) field blank and click **Connect**; the saved value is used.
-- The bot's name cannot be changed while this is on, because the saved entries are stored under that name.
-- Turning it off, **Clear credentials**, or removing the bot deletes the saved entries.
+- **Connect** saves them in `.env` in the app data folder (`%LOCALAPPDATA%\KyttuAI\.env` on Windows). The file is readable only by your user account, is written safely so a crash cannot damage it, and is never part of settings, exports or diagnostics.
+- After a restart or an update, leave the fields blank and click **Connect**: the saved values are used. The token field says *Saved on this computer*.
+- **Forget** (or turning Remember off) deletes the saved values. Removing a bot deletes them after the Undo window.
+- A token saved in the system keychain by an older version is copied into the file the first time it is needed, then removed from the keychain.
 
-If the keychain cannot be reached, the bot still connects and the app shows *Connected, but the keychain failed*.
+Anyone who can read your user folder (or a backup of it) can read this file, so keep the app data folder private.
 
 ## Memory
 

@@ -33,6 +33,7 @@ Windows: `%LOCALAPPDATA%\KyttuAI`. macOS: `~/Library/Application Support/KyttuAI
 | `slots/` | llama.cpp's saved cache of the system prompt, so the next start is faster |
 | `llama/` | downloaded llama.cpp, if the bundled one was not usable |
 | `updates/` | update downloads |
+| `.env` | remembered Discord tokens and webhook URLs (user-only file; delete it to forget them all) |
 | `llama-server.log`, `llama-server.prev.log`, `llama-embed.log`, `crash.log`, `crash.prev.log` | logs for [[Troubleshooting]] |
 
 Settings and chats are written safely (to a temporary file, then renamed, with a `.bak` copy). If a file is damaged, the app loads the backup and shows a notice instead of resetting.
@@ -41,7 +42,7 @@ Deleting a model on the Models page removes the file from `models/`. GGUF files 
 
 ## Discord tokens
 
-Discord tokens and webhook URLs are kept in memory only, and must be entered again after restarting, unless you tick **Remember in system keychain** for that bot. Then, when you press Connect, they are saved in the operating system's keychain (Windows Credential Manager, macOS Keychain, or the Secret Service on Linux) under the service name `kyttu-ai`, never in `settings.json`. Turning **Remember** off, or deleting the bot, removes them from the keychain.
+Discord tokens and webhook URLs are kept in memory only, and must be entered again after restarting, unless you tick **Remember on this computer** for that bot. Then they are saved in `.env` in the data folder, a file only your user account can read, and never in settings, exports or diagnostics. **Forget** deletes them.
 
 ## In your project folder
 
